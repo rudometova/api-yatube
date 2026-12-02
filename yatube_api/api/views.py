@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
 
 from posts.models import Post, Group, Comment
@@ -10,10 +10,10 @@ from .serializers import PostSerializer, GroupSerializer, CommentSerializer
 class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
-    # Читать могут все, изменять — только авторизованные
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    # Теперь даже для чтения (GET) нужен токен
+    permission_classes = [IsAuthenticated]
 
-    # При создании поста автоматически назначаем автора
+    # Автоматически назначаем автора при создании
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)
 
@@ -31,15 +31,16 @@ class PostViewSet(viewsets.ModelViewSet):
 
 
 class GroupViewSet(viewsets.ReadOnlyModelViewSet):
-    # Группы можно только читать
     queryset = Group.objects.all()
     serializer_class = GroupSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    # Теперь даже для чтения (GET) нужен токен
+    permission_classes = [IsAuthenticated]
 
 
 class CommentViewSet(viewsets.ModelViewSet):
     serializer_class = CommentSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    # Теперь даже для чтения (GET) нужен токен
+    permission_classes = [IsAuthenticated]
 
     # Получаем комментарии только для конкретного поста из URL
     def get_queryset(self):
