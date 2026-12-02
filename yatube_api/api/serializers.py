@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from posts.models import Post, Group, Comment
 
+
 class PostSerializer(serializers.ModelSerializer):
     # Возвращаем имя автора строкой, а не его ID
     author = serializers.ReadOnlyField(source='author.username')
@@ -9,10 +10,12 @@ class PostSerializer(serializers.ModelSerializer):
         model = Post
         fields = '__all__'
 
+
 class GroupSerializer(serializers.ModelSerializer):
     class Meta:
         model = Group
         fields = '__all__'
+
 
 class CommentSerializer(serializers.ModelSerializer):
     # Возвращаем имя автора строкой

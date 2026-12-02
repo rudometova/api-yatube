@@ -2,14 +2,14 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
-from rest_framework.authtoken import views as auth_views  # <-- импорт для токена
+from rest_framework.authtoken import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    
+
     # 1. Эндпоинт для получения токена
     path('api/v1/api-token-auth/', auth_views.obtain_auth_token),
-    
+
     # 2. Подключаем маршруты приложения api
     path('api/v1/', include('api.urls')),
 ]
